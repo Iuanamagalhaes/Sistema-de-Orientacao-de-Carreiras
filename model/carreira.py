@@ -1,10 +1,12 @@
 class Carreira:
+    # inicializa a carreira com nome, tipo, competências requeridas e trilhas
     def __init__(self, nome, tipo, competencias_requeridas, trilhas):
         self.nome = nome
-        self.tipo = tipo  # tecnologica | criativa | analitica
+        self.tipo = tipo
         self.competencias_requeridas = competencias_requeridas
         self.trilhas = trilhas
 
+    # calcula a compatibilidade geral com base nas competências e tipo da carreira
     def calcular_compatibilidade(self, perfil):
         base = self._calcular_basico(perfil)
 
@@ -22,6 +24,7 @@ class Carreira:
 
         return min(base + bonus, 100)
 
+    # calcula a parte básica da compatibilidade considerando competências requeridas
     def _calcular_basico(self, perfil):
         total, soma = 0, 0
         for comp, nivel_req in self.competencias_requeridas.items():
