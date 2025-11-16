@@ -67,6 +67,7 @@ class Menu:
 
             # adiciona a competência validada no perfil
             self.perfil.adicionar_competencia(comp, nivel)
+        salvar_perfil(self.perfil.to_dict())    
 
     def analisar_ia(self):
         # impede análise caso nenhum perfil tenha sido criado
